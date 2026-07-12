@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "/Users/udhayvirsingh/a:b_test_app/.venv/bin/python",
+  "python.pythonPath": "/Users/udhayvirsingh/a:b_test_app/.venv/bin/python",
+  "python.analysis.extraPaths": [
+    "/Users/udhayvirsingh/a:b_test_app/checkout-ab-test"
+  ]
+}
