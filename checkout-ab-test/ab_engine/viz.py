@@ -5,6 +5,8 @@ so callers can render them in Streamlit, Jupyter, or any other context.
 No ``plt.show()`` calls — the caller decides how to display.
 """
 
+import matplotlib
+matplotlib.use("Agg")
 # pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
 # pyrefly: ignore [missing-import]

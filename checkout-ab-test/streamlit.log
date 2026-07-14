@@ -1,0 +1,62 @@
+2026-07-14 19:06:29.081 Uvicorn server started on :::8501
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.31.127:8501
+  External URL: http://49.43.90.3:8501
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+2026-07-14 19:06:52.840 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-07-14 19:07:00.750 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-07-14 19:07:02.574 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-07-14 19:07:03.442 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+Error while parsing CSS file
+Traceback (most recent call last):
+  File "/Users/udhayvirsingh/ab_test_app/.venv/lib/python3.11/site-packages/xhtml2pdf/context.py", line 519, in parseExternal
+    result = self.parse(cssFile.getData())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udhayvirsingh/ab_test_app/.venv/lib/python3.11/site-packages/xhtml2pdf/w3c/cssParser.py", line 458, in parse
+    src, stylesheet = self._parseStylesheet(src)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udhayvirsingh/ab_test_app/.venv/lib/python3.11/site-packages/xhtml2pdf/w3c/cssParser.py", line 542, in _parseStylesheet
+    src = self.re_comment.sub("", src)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
+2026-07-14 19:07:09.275 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+Error while parsing CSS file
+Traceback (most recent call last):
+  File "/Users/udhayvirsingh/ab_test_app/.venv/lib/python3.11/site-packages/xhtml2pdf/context.py", line 519, in parseExternal
+    result = self.parse(cssFile.getData())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udhayvirsingh/ab_test_app/.venv/lib/python3.11/site-packages/xhtml2pdf/w3c/cssParser.py", line 458, in parse
+    src, stylesheet = self._parseStylesheet(src)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/udhayvirsingh/ab_test_app/.venv/lib/python3.11/site-packages/xhtml2pdf/w3c/cssParser.py", line 542, in _parseStylesheet
+    src = self.re_comment.sub("", src)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: expected string or bytes-like object, got 'NoneType'
