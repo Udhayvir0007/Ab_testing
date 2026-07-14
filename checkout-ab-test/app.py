@@ -217,11 +217,61 @@ def generate_pdf_report(session_state) -> bytes:
 def main():
     st.set_page_config(
         page_title="A/B Testing Analysis Suite",
-        page_icon="📊",
         layout="wide",
     )
 
-    st.title("📊 A/B Testing Analysis Suite")
+    st.markdown("""
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap');
+        
+        /* Typography */
+        html, body, [class*="css"] {
+            font-family: 'Inter', sans-serif;
+            color: #1A1A1A;
+        }
+        h1, h2, h3, h4, h5, h6, .st-emotion-cache-10trblm h1 {
+            font-family: 'Source Serif 4', serif !important;
+            color: #1A1A1A !important;
+        }
+        .stMetricValue, .stMetricValue > div, [data-testid="stMetricValue"] {
+            font-family: 'IBM Plex Mono', monospace !important;
+        }
+        .stMetricLabel, [data-testid="stMetricLabel"] {
+            font-family: 'Inter', sans-serif !important;
+            color: #6B6B6B !important;
+        }
+        
+        /* Borders, Spacing, and Shadows */
+        .stButton>button {
+            border: 1px solid #E0DED8 !important;
+            border-radius: 2px !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stExpander"] {
+            border: 1px solid #E0DED8 !important;
+            border-radius: 2px !important;
+            box-shadow: none !important;
+        }
+        
+        /* Verdict Badge */
+        .verdict-badge {
+            padding: 16px 24px;
+            border-radius: 2px;
+            margin-bottom: 24px;
+        }
+        .verdict-success {
+            background-color: #1B4332;
+        }
+        .verdict-fail {
+            background-color: #8B2E2E;
+        }
+        .verdict-warn {
+            background-color: #6B6B6B;
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.title("A/B Testing Analysis Suite")
     st.caption(
         "A rigorous, UI-agnostic statistical framework for analysing your experiment data. "
         "All computations are powered by `ab_engine`."
@@ -231,7 +281,7 @@ def main():
     # (3) Sidebar — experiment parameters with sensible defaults
     # =================================================================
     with st.sidebar:
-        st.header("⚙️ Experiment Parameters")
+        st.header("Experiment Parameters")
 
         alpha = st.slider(
             "Significance level (α)",
@@ -283,7 +333,7 @@ def main():
     )
 
     if uploaded_file is None:
-        st.info("👆 Upload a CSV file to get started.")
+        st.info("Upload a CSV file to get started.")
         return
 
     data = pd.read_csv(uploaded_file)
@@ -295,7 +345,7 @@ def main():
     # =================================================================
     # (2) Column-mapping dropdowns (populated from actual columns)
     # =================================================================
-    st.subheader("🗂️ Column Mapping")
+    st.subheader("Column Mapping")
 
     columns = list(data.columns)
 
@@ -342,7 +392,7 @@ def main():
     # =================================================================
     st.divider()
 
-    if st.button("🚀 Run Analysis", type="primary", use_container_width=True):
+    if st.button("Run Analysis", type="primary", use_container_width=True):
 
         # ---- Data Cleaning (landing_page mismatch) -------------------
         num_removed = 0
@@ -463,7 +513,7 @@ def main():
     srm_result = st.session_state["srm_result"]
 
     # ---- SRM result display ------------------------------------------
-    st.subheader("🔍 Sample Ratio Mismatch (SRM) Check")
+    st.subheader("Sample Ratio Mismatch (SRM) Check")
 
     srm_c1, srm_c2 = st.columns([3, 1])
     with srm_c1:
@@ -491,7 +541,7 @@ def main():
     metric_type = st.session_state["metric_type"]
 
     st.divider()
-    st.subheader("📊 Statistical Results")
+    st.subheader("Statistical Results")
 
     # Which test was auto-selected and why
     st.info(
@@ -524,7 +574,7 @@ def main():
     # (6) Business Impact Calculator
     # =================================================================
     st.divider()
-    st.subheader("💰 Business Impact Calculator")
+    st.subheader("Business Impact Calculator")
     st.caption("Estimate annual revenue impact based on the confidence interval — not a point estimate.")
 
     biz_c1, biz_c2 = st.columns(2)
@@ -602,28 +652,30 @@ def main():
     # (7) Ship Verdict
     # =================================================================
     st.divider()
-    st.subheader("🚦 Recommendation")
+    st.subheader("Recommendation")
 
     verdict = st.session_state["verdict"]
     verdict_text = verdict["verdict"]
 
     if "Do Not Ship" in verdict_text:
-        st.error(f"### {verdict_text}")
+        badge_class = "verdict-fail"
     elif "Monitoring" in verdict_text:
-        st.warning(f"### {verdict_text}")
+        badge_class = "verdict-warn"
     else:
-        st.success(f"### {verdict_text}")
+        badge_class = "verdict-success"
+        
+    st.markdown(f'<div class="verdict-badge {badge_class}"><h3 style="margin:0;color:#FAFAF8;font-family:\\\'Source Serif 4\\\', serif;">{verdict_text}</h3></div>', unsafe_allow_html=True)
 
     st.write(verdict["rationale"])
 
     sig_c1, sig_c2 = st.columns(2)
     sig_c1.metric(
         "Statistical Significance",
-        "Yes ✅" if verdict["stat_sig"] else "No ❌",
+        "Yes" if verdict["stat_sig"] else "No",
     )
     sig_c2.metric(
         "Practical Significance",
-        "Yes ✅" if verdict["practical_sig"] else "No ❌",
+        "Yes" if verdict["practical_sig"] else "No",
     )
 
     # =================================================================
